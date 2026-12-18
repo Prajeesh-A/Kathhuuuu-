@@ -1,0 +1,153 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --rose: #ff8fab;
+  --rose-deep: #e05780;
+  --ivory: #f6ece8;
+  --muted: rgba(246, 236, 232, 0.62);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #1a0a10 0%, #0a0406 55%, #000 100%);
+  color: var(--ivory);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 18px;
+}
+
+.line {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  animation: rise 1.6s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.kicker {
+  font-size: clamp(13px, 1.6vw, 16px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 1.05;
+  color: var(--rose);
+  text-shadow: 0 0 28px rgba(255, 105, 150, 0.45), 0 0 80px rgba(224, 87, 128, 0.25);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+  font-size: clamp(19px, 2.3vw, 25px);
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.open {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 34px;
+  border: 1px solid rgba(255, 143, 171, 0.55);
+  border-radius: 999px;
+  background: rgba(224, 87, 128, 0.12);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(255, 105, 150, 0.5);
+  transition: background .3s, border-color .3s, transform .3s;
+}
+
+.open.line { animation: rise 1.6s cubic-bezier(.2, .7, .2, 1) forwards, glow 2.4s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) + 1.6s); }
+
+.open:hover,
+.open:focus-visible {
+  background: rgba(224, 87, 128, 0.28);
+  border-color: var(--rose);
+  transform: scale(1.04);
+  outline: none;
+}
+
+.open-heart {
+  color: var(--rose);
+  font-size: 1.15em;
+  display: inline-block;
+  animation: beat 1.2s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.28); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.18); }
+  70% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 105, 150, 0.35); }
+  50% { box-shadow: 0 0 34px 6px rgba(255, 105, 150, 0.28); }
+}
+
+.sign {
+  margin-top: 8px;
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-size: clamp(26px, 3vw, 34px);
+  color: var(--muted);
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+body.leaving .stage { transition: opacity .9s ease, transform 1.4s ease; opacity: 0; transform: scale(1.06); }
+body.leaving .veil { opacity: 1; transition-delay: .6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .line { animation: none; opacity: 1; transform: none; filter: none; }
+  .open-heart { animation: none; }
+}

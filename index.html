@@ -2,13 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Living ASCII Portrait</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kathuuuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="intro.css" />
 </head>
 <body>
-  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
-  <script src="portrait-data.js"></script>
-  <script src="wallpaper.js"></script>
+  <canvas id="hearts" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <p class="kicker line" style="--d: 0.4s">for Kathuuuu &middot; made just for you</p>
+
+    <h1 class="title line" style="--d: 1.4s">Ente Ponne</h1>
+
+    <div class="message">
+      <p class="line" style="--d: 2.8s">I wanted to give you something no one else could.</p>
+      <p class="line" style="--d: 4.4s">Not flowers. Not a card.<br />Something built from code, patience, and every thought of you.</p>
+      <p class="line" style="--d: 6.4s">You are the most beautiful thing in my world,</p>
+      <p class="line" style="--d: 7.8s">and I want you to see yourself the way I see you.</p>
+    </div>
+
+    <button id="open" class="open line" style="--d: 9.6s" type="button">
+      <span class="open-heart" aria-hidden="true">&#10084;</span>
+      <span>Open my heart</span>
+    </button>
+
+    <p class="sign line" style="--d: 10.8s">Forever yours</p>
+  </main>
+
+  <div id="veil" class="veil" aria-hidden="true"></div>
+
+  <script src="intro.js"></script>
 </body>
 </html>
