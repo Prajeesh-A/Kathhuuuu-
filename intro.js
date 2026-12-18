@@ -53,7 +53,7 @@
 
   function seed() {
     hearts.length = 0;
-    const count = Math.round(Math.min(70, (w * h) / 22000));
+    const count = Math.round(Math.max(24, Math.min(70, (w * h) / 22000)));
     for (let i = 0; i < count; i++) hearts.push(spawnFloating(true));
   }
 
@@ -74,6 +74,31 @@
     }
   }
 
+  // A small handful of hearts that float up from wherever she taps.
+  function tapHearts(x, y) {
+    for (let i = 0; i < 9; i++) {
+      bursts.push({
+        float: true,
+        x: x + (Math.random() - 0.5) * 16,
+        y: y + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: -(1.2 + Math.random() * 2.2),
+        size: 10 + Math.random() * 16,
+        rot: (Math.random() - 0.5) * 0.5,
+        vr: (Math.random() - 0.5) * 0.03,
+        sway: Math.random() * Math.PI * 2,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 1,
+        fade: 0.008 + Math.random() * 0.007,
+      });
+    }
+  }
+
+  window.addEventListener('pointerdown', (e) => {
+    if (leaving || button.contains(e.target)) return;
+    tapHearts(e.clientX, e.clientY);
+  }, { passive: true });
+
   function frame() {
     ctx.clearRect(0, 0, w, h);
 
@@ -92,10 +117,16 @@
       const b = bursts[i];
       b.x += b.vx;
       b.y += b.vy;
-      b.vy += 0.08;
+      if (b.float) {
+        b.sway += 0.06;
+        b.x += Math.sin(b.sway) * 0.5;
+        b.vy *= 0.995;
+      } else {
+        b.vy += 0.08;
+      }
       b.vx *= 0.985;
       b.rot += b.vr;
-      b.life -= 0.012;
+      b.life -= b.fade || 0.012;
       if (b.life <= 0) { bursts.splice(i, 1); continue; }
       drawHeart(b.x, b.y, b.size, b.rot, b.color, b.life);
     }

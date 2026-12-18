@@ -1,0 +1,88 @@
+/* Romantic layer drawn on top of the ASCII portrait. The portrait itself is untouched. */
+
+html, body {
+  height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.love {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+  text-align: center;
+  color: #f6ece8;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+
+.love.show { opacity: 1; }
+
+.love-top {
+  top: 0;
+  padding: max(18px, env(safe-area-inset-top)) 16px 40px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+}
+
+.love-bottom {
+  bottom: 0;
+  padding: 46px 20px max(22px, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+}
+
+.love-name {
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(46px, 7vw, 84px);
+  line-height: 1.1;
+  color: #ff8fab;
+  text-shadow: 0 0 24px rgba(255, 105, 150, 0.55), 0 0 70px rgba(224, 87, 128, 0.3);
+}
+
+.love-line {
+  min-height: 2.9em;
+  max-width: 620px;
+  margin: 0 auto;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(19px, 2.4vw, 27px);
+  line-height: 1.4;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  transition: opacity 1.1s ease, filter 1.1s ease, transform 1.1s ease;
+}
+
+.love-line.swap {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(6px);
+}
+
+@media (max-width: 520px) {
+  .love-name { font-size: clamp(40px, 12vw, 58px); }
+  .love-line { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .love, .love-line { transition: none; }
+}
+
+/* Tall phone screens: sit the name in the middle of the dark band above the face */
+@media (max-aspect-ratio: 3/4) {
+  .love-top { padding-top: max(5dvh, env(safe-area-inset-top)); }
+  .love-bottom { padding-bottom: max(5dvh, env(safe-area-inset-bottom)); }
+}
+
+/* Wide screens: the face fills the screen, so give the words a soft dark backing */
+@media (min-aspect-ratio: 3/4) {
+  .love-top { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0)); }
+  .love-bottom { background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 30%, rgba(0, 0, 0, 0)); }
+  .love-line {
+    display: inline-block;
+    padding: 6px 22px;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 40px 20px rgba(0, 0, 0, 0.55);
+  }
+}

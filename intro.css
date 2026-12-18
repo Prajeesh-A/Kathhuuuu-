@@ -151,3 +151,26 @@ body.leaving .veil { opacity: 1; transition-delay: .6s; }
   .line { animation: none; opacity: 1; transform: none; filter: none; }
   .open-heart { animation: none; }
 }
+
+/* ---------- Phone polish ---------- */
+html, body { height: 100dvh; -webkit-tap-highlight-color: transparent; }
+.stage { min-height: 100dvh; height: auto; }
+.kicker, .message p { text-wrap: balance; }
+.open { touch-action: manipulation; }
+
+@media (max-width: 520px) {
+  .stage { gap: 14px; padding: 28px 22px; }
+  .kicker { letter-spacing: 0.2em; font-size: 12px; }
+  .title { font-size: clamp(58px, 17vw, 80px); }
+  .message { gap: 10px; font-size: 19px; line-height: 1.4; }
+  .message br { display: none; }
+  .open { padding: 15px 30px; font-size: 19px; }
+}
+
+/* Short screens (phone turned sideways): let the page scroll instead of clipping */
+@media (max-height: 560px) {
+  html, body { overflow-y: auto; }
+  .stage { justify-content: flex-start; padding-top: 24px; padding-bottom: 32px; gap: 10px; }
+  .title { font-size: clamp(44px, 10vh, 64px); }
+  .message { font-size: 17px; gap: 6px; }
+}
